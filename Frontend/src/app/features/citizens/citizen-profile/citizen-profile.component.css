@@ -1,0 +1,3 @@
+.detail-layout { display: flex; flex-direction: column; gap: 20px; }
+.detail-main { display: flex; flex-direction: column; gap: 20px; }
+.file-uri-cell { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

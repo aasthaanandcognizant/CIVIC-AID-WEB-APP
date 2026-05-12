@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="discoveryServer" />
+      </profile>
+      <profile name="Annotation profile for applicationservice" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.44/lombok-1.18.44.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.44/lombok-1.18.44.jar" />
+        </processorPath>
+        <module name="applicationservice" />
+      </profile>
+      <profile name="Annotation profile for disbursementservice" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.44/lombok-1.18.44.jar" />
+        </processorPath>
+        <module name="disbursementservice" />
+        <module name="apigateway" />
+        <module name="programservice" />
+        <module name="complianceservice" />
+        <module name="userservice" />
+        <module name="reportservice" />
+        <module name="citizenservice" />
+        <module name="notificationservice" />
+        <module name="authentication" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="apigateway" options="-parameters" />
+      <module name="applicationservice" options="-parameters" />
+      <module name="authentication" options="-parameters" />
+      <module name="citizenservice" options="-parameters" />
+      <module name="complianceservice" options="-parameters" />
+      <module name="disbursementservice" options="-parameters" />
+      <module name="discoveryServer" options="-parameters" />
+      <module name="notificationservice" options="-parameters" />
+      <module name="programservice" options="-parameters" />
+      <module name="reportservice" options="-parameters" />
+      <module name="userservice" options="-parameters" />
+    </option>
+  </component>
+</project>

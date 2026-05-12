@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Compliance Service API",
+    "description": "API endpoints for Audit Request management",
+    "version": "1.0.0"
+  },
+  "baseUrl": "http://localhost:8080",
+  "endpoints": [
+    {
+      "name": "Create Audit Request",
+      "method": "POST",
+      "path": "/api/audit/create",
+      "description": "Create a new audit request",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "request": {
+        "type": "object",
+        "properties": {
+          "officerId": {
+            "type": "integer",
+            "example": 1
+          },
+          "scope": {
+            "type": "string",
+            "example": "Full Compliance Audit"
+          },
+          "findings": {
+            "type": "string",
+            "example": "No issues found"
+          },
+          "userId": {
+            "type": "integer",
+            "example": 101
+          },
+          "citizenId": {
+            "type": "integer",
+            "example": 5001
+          },
+          "modeOfApplication": {
+            "type": "string",
+            "example": "ONLINE"
+          }
+        },
+        "required": ["officerId", "scope", "findings", "userId", "citizenId", "modeOfApplication"]
+      },
+      "response": {
+        "status": 201,
+        "description": "Audit request created successfully"
+      }
+    },
+    {
+      "name": "Get Audit Request by ID",
+      "method": "GET",
+      "path": "/api/audit/{auditId}",
+      "description": "Retrieve audit request by ID",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "parameters": {
+        "auditId": {
+          "type": "integer",
+          "required": true,
+          "description": "Audit ID",
+          "example": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "description": "Audit request retrieved successfully"
+      }
+    },
+    {
+      "name": "Get All Audit Requests",
+      "method": "GET",
+      "path": "/api/audit/all",
+      "description": "Retrieve all audit requests",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "response": {
+        "status": 200,
+        "description": "All audit requests retrieved successfully"
+      }
+    },
+    {
+      "name": "Update Audit Request",
+      "method": "PUT",
+      "path": "/api/audit/{auditId}",
+      "description": "Update an existing audit request",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "parameters": {
+        "auditId": {
+          "type": "integer",
+          "required": true,
+          "description": "Audit ID",
+          "example": 1
+        }
+      },
+      "request": {
+        "type": "object",
+        "properties": {
+          "officerId": {
+            "type": "integer",
+            "example": 1
+          },
+          "scope": {
+            "type": "string",
+            "example": "Full Compliance Audit"
+          },
+          "findings": {
+            "type": "string",
+            "example": "Minor issues found"
+          },
+          "userId": {
+            "type": "integer",
+            "example": 101
+          },
+          "citizenId": {
+            "type": "integer",
+            "example": 5001
+          },
+          "modeOfApplication": {
+            "type": "string",
+            "example": "ONLINE"
+          }
+        },
+        "required": ["officerId", "scope", "findings", "userId", "citizenId", "modeOfApplication"]
+      },
+      "response": {
+        "status": 200,
+        "description": "Audit request updated successfully"
+      }
+    },
+    {
+      "name": "Delete Audit Request",
+      "method": "DELETE",
+      "path": "/api/audit/{auditId}",
+      "description": "Delete an audit request",
+      "parameters": {
+        "auditId": {
+          "type": "integer",
+          "required": true,
+          "description": "Audit ID",
+          "example": 1
+        }
+      },
+      "response": {
+        "status": 204,
+        "description": "Audit request deleted successfully"
+      }
+    }
+  ]
+}
+

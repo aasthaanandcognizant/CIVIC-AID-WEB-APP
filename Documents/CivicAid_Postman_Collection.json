@@ -1,0 +1,724 @@
+{
+  "info": {
+    "_postman_id": "civicaid-complete-collection",
+    "name": "CivicAid - Complete API Collection",
+    "description": "Complete Postman collection for CivicAid Social Welfare & Citizen Assistance System. All requests go through the API Gateway (port 8080). JWT token from /auth/login must be set as Bearer Token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+
+    {
+      "name": "01 - Authentication Service",
+      "description": "Routes via API Gateway → authentication-service (port 8081). No token required.",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/register", "host": ["{{base_url}}"], "path": ["auth","register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"Password@123\",\n  \"phone\": \"9876543210\",\n  \"role\": \"CITIZEN\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.token) { pm.collectionVariables.set('token', json.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth","login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "02 - User Service",
+      "description": "Routes via API Gateway → user-service (port 8082). Requires JWT Bearer token.",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/users/getallusers", "host": ["{{base_url}}"], "path": ["users","getallusers"] }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/users/1", "host": ["{{base_url}}"], "path": ["users","1"] }
+          }
+        },
+        {
+          "name": "Get User By Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/users/email/john.doe@example.com", "host": ["{{base_url}}"], "path": ["users","email","john.doe@example.com"] }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{base_url}}/users/1", "host": ["{{base_url}}"], "path": ["users","1"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "03 - Citizen Service",
+      "description": "Routes via API Gateway → citizen-service (port 8083). Requires JWT Bearer token.",
+      "item": [
+        {
+          "name": "Citizens",
+          "item": [
+            {
+              "name": "Create Citizen",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/citizens", "host": ["{{base_url}}"], "path": ["citizens"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"dob\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"address\": \"123, Gandhi Nagar, Chennai, Tamil Nadu\",\n  \"contactInfo\": \"9876543210\",\n  \"userId\": 1\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All Citizens",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/citizens", "host": ["{{base_url}}"], "path": ["citizens"] }
+              }
+            },
+            {
+              "name": "Get Citizen By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/citizens/1", "host": ["{{base_url}}"], "path": ["citizens","1"] }
+              }
+            },
+            {
+              "name": "Get Citizen By User ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/citizens/user/1", "host": ["{{base_url}}"], "path": ["citizens","user","1"] }
+              }
+            },
+            {
+              "name": "Update Citizen",
+              "request": {
+                "method": "PUT",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/citizens/1", "host": ["{{base_url}}"], "path": ["citizens","1"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Ravi Kumar Updated\",\n  \"dob\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"address\": \"456, Nehru Street, Chennai, Tamil Nadu\",\n  \"contactInfo\": \"9876543211\",\n  \"userId\": 1\n}"
+                }
+              }
+            },
+            {
+              "name": "Delete Citizen",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": { "raw": "{{base_url}}/citizens/1", "host": ["{{base_url}}"], "path": ["citizens","1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Documents",
+          "item": [
+            {
+              "name": "Upload Document",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/documents", "host": ["{{base_url}}"], "path": ["documents"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"citizenId\": 1,\n  \"docType\": \"ID_PROOF\",\n  \"fileUri\": \"https://storage.civicaid.gov/docs/aadhaar_ravi_1.pdf\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get Document By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/documents/1", "host": ["{{base_url}}"], "path": ["documents","1"] }
+              }
+            },
+            {
+              "name": "Get Documents By Citizen",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/documents/citizen/1", "host": ["{{base_url}}"], "path": ["documents","citizen","1"] }
+              }
+            },
+            {
+              "name": "Verify Document",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/documents/1/verify?status=VERIFIED",
+                  "host": ["{{base_url}}"],
+                  "path": ["documents","1","verify"],
+                  "query": [{ "key": "status", "value": "VERIFIED", "description": "PENDING | VERIFIED | REJECTED" }]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "04 - Application Service",
+      "description": "Routes via API Gateway → application-service (port 8084). Requires JWT Bearer token.",
+      "item": [
+        {
+          "name": "Welfare Applications",
+          "item": [
+            {
+              "name": "Create Application",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/applications", "host": ["{{base_url}}"], "path": ["applications"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"citizenId\": 1,\n  \"programId\": 1\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All Applications",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/applications", "host": ["{{base_url}}"], "path": ["applications"] }
+              }
+            },
+            {
+              "name": "Get Application By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/applications/1", "host": ["{{base_url}}"], "path": ["applications","1"] }
+              }
+            },
+            {
+              "name": "Get Applications By Citizen",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/applications/citizen/1", "host": ["{{base_url}}"], "path": ["applications","citizen","1"] }
+              }
+            },
+            {
+              "name": "Update Application Status",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/applications/1/status?status=UNDER_REVIEW",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications","1","status"],
+                  "query": [{ "key": "status", "value": "UNDER_REVIEW", "description": "PENDING | UNDER_REVIEW | APPROVED | REJECTED | DISBURSED" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eligibility Checks",
+          "item": [
+            {
+              "name": "Create Eligibility Check",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/eligibility-checks", "host": ["{{base_url}}"], "path": ["eligibility-checks"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"applicationId\": 1,\n  \"officerId\": 2,\n  \"result\": \"ELIGIBLE\",\n  \"notes\": \"All documents verified. Citizen meets all eligibility criteria for the program.\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get Eligibility Check By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/eligibility-checks/1", "host": ["{{base_url}}"], "path": ["eligibility-checks","1"] }
+              }
+            },
+            {
+              "name": "Get Eligibility Checks By Application",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/eligibility-checks/application/1", "host": ["{{base_url}}"], "path": ["eligibility-checks","application","1"] }
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "05 - Program Service",
+      "description": "Routes via API Gateway → program-service (port 8085). Requires JWT Bearer token.",
+      "item": [
+        {
+          "name": "Programs",
+          "item": [
+            {
+              "name": "Create Program",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/programs", "host": ["{{base_url}}"], "path": ["programs"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"PM Housing Assistance Scheme 2025\",\n  \"description\": \"Provides housing benefits to BPL families across Tamil Nadu.\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\",\n  \"budget\": 50000000.00,\n  \"status\": \"ACTIVE\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All Programs",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/programs", "host": ["{{base_url}}"], "path": ["programs"] }
+              }
+            },
+            {
+              "name": "Get Program By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/programs/1", "host": ["{{base_url}}"], "path": ["programs","1"] }
+              }
+            },
+            {
+              "name": "Update Program",
+              "request": {
+                "method": "PUT",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/programs/1", "host": ["{{base_url}}"], "path": ["programs","1"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"PM Housing Assistance Scheme 2025 - Updated\",\n  \"description\": \"Updated description for housing benefits program.\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\",\n  \"budget\": 75000000.00,\n  \"status\": \"ACTIVE\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Delete Program",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": { "raw": "{{base_url}}/programs/1", "host": ["{{base_url}}"], "path": ["programs","1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Schemes",
+          "item": [
+            {
+              "name": "Create Scheme",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/schemes", "host": ["{{base_url}}"], "path": ["schemes"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"programId\": 1,\n  \"title\": \"BPL Family Housing Subsidy\",\n  \"description\": \"Provides 50% subsidy on housing loans for BPL families.\",\n  \"eligibilityCriteria\": \"Annual income below Rs. 1,00,000. Must be a BPL card holder. Age between 21-60.\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All Schemes",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/schemes", "host": ["{{base_url}}"], "path": ["schemes"] }
+              }
+            },
+            {
+              "name": "Get Scheme By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/schemes/1", "host": ["{{base_url}}"], "path": ["schemes","1"] }
+              }
+            },
+            {
+              "name": "Get Schemes By Program",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/schemes/program/1", "host": ["{{base_url}}"], "path": ["schemes","program","1"] }
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "06 - Disbursement Service",
+      "description": "Routes via API Gateway → disbursement-service (port 8086). Requires JWT Bearer token.",
+      "item": [
+        {
+          "name": "Disbursements",
+          "item": [
+            {
+              "name": "Create Disbursement",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/disbursements", "host": ["{{base_url}}"], "path": ["disbursements"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"applicationId\": 1,\n  \"amount\": 25000.00\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All Disbursements",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/disbursements", "host": ["{{base_url}}"], "path": ["disbursements"] }
+              }
+            },
+            {
+              "name": "Get Disbursement By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/disbursements/1", "host": ["{{base_url}}"], "path": ["disbursements","1"] }
+              }
+            },
+            {
+              "name": "Get Disbursements By Application",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/disbursements/application/1", "host": ["{{base_url}}"], "path": ["disbursements","application","1"] }
+              }
+            },
+            {
+              "name": "Update Disbursement Status",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/disbursements/1/status?status=PROCESSED",
+                  "host": ["{{base_url}}"],
+                  "path": ["disbursements","1","status"],
+                  "query": [{ "key": "status", "value": "PROCESSED", "description": "PENDING | PROCESSED | FAILED | CANCELLED" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Payments",
+          "item": [
+            {
+              "name": "Create Payment",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/payments", "host": ["{{base_url}}"], "path": ["payments"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"disbursementId\": 1,\n  \"method\": \"BANK\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get Payment By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/payments/1", "host": ["{{base_url}}"], "path": ["payments","1"] }
+              }
+            },
+            {
+              "name": "Get Payments By Disbursement",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/payments/disbursement/1", "host": ["{{base_url}}"], "path": ["payments","disbursement","1"] }
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "07 - Compliance Service",
+      "description": "Routes via API Gateway → compliance-service (port 8087). Requires JWT Bearer token.",
+      "item": [
+        {
+          "name": "Compliance Records",
+          "item": [
+            {
+              "name": "Create Compliance Record",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/compliance", "host": ["{{base_url}}"], "path": ["compliance"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"entityId\": 1,\n  \"type\": \"APPLICATION\",\n  \"result\": \"COMPLIANT\",\n  \"notes\": \"Application reviewed. All documents match welfare policy criteria.\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All Compliance Records",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/compliance", "host": ["{{base_url}}"], "path": ["compliance"] }
+              }
+            },
+            {
+              "name": "Get Compliance Record By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/compliance/1", "host": ["{{base_url}}"], "path": ["compliance","1"] }
+              }
+            },
+            {
+              "name": "Get Compliance Records By Entity",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/compliance/entity/1", "host": ["{{base_url}}"], "path": ["compliance","entity","1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Audits",
+          "item": [
+            {
+              "name": "Create Audit",
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": { "raw": "{{base_url}}/audits", "host": ["{{base_url}}"], "path": ["audits"] },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"officerId\": 3,\n  \"scope\": \"Q1 2025 - Housing Program Applications audit covering 500 cases in Tamil Nadu district.\",\n  \"findings\": \"95% of applications are compliant. 5% flagged for duplicate document submissions.\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All Audits",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/audits", "host": ["{{base_url}}"], "path": ["audits"] }
+              }
+            },
+            {
+              "name": "Get Audit By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{base_url}}/audits/1", "host": ["{{base_url}}"], "path": ["audits","1"] }
+              }
+            },
+            {
+              "name": "Update Audit Status",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/audits/1/status?status=COMPLETED",
+                  "host": ["{{base_url}}"],
+                  "path": ["audits","1","status"],
+                  "query": [{ "key": "status", "value": "COMPLETED", "description": "IN_PROGRESS | COMPLETED | CLOSED" }]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "08 - Report Service",
+      "description": "Routes via API Gateway → report-service (port 8088). Requires JWT Bearer token.",
+      "item": [
+        {
+          "name": "Generate Report",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/reports", "host": ["{{base_url}}"], "path": ["reports"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": \"APPLICATION\",\n  \"metrics\": \"{\\\"totalApplications\\\": 1200, \\\"approved\\\": 850, \\\"rejected\\\": 200, \\\"pending\\\": 150, \\\"approvalRate\\\": \\\"70.8%\\\"}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/reports", "host": ["{{base_url}}"], "path": ["reports"] }
+          }
+        },
+        {
+          "name": "Get Report By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/reports/1", "host": ["{{base_url}}"], "path": ["reports","1"] }
+          }
+        },
+        {
+          "name": "Get Reports By Scope - APPLICATION",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/reports/scope/APPLICATION", "host": ["{{base_url}}"], "path": ["reports","scope","APPLICATION"], "variable": [{ "key": "scope", "value": "APPLICATION", "description": "CITIZEN | APPLICATION | PROGRAM | DISBURSEMENT | COMPLIANCE" }] }
+          }
+        },
+        {
+          "name": "Get Reports By Scope - DISBURSEMENT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/reports/scope/DISBURSEMENT", "host": ["{{base_url}}"], "path": ["reports","scope","DISBURSEMENT"] }
+          }
+        },
+        {
+          "name": "Get Reports By Scope - COMPLIANCE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/reports/scope/COMPLIANCE", "host": ["{{base_url}}"], "path": ["reports","scope","COMPLIANCE"] }
+          }
+        },
+        {
+          "name": "Get Reports By Scope - PROGRAM",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/reports/scope/PROGRAM", "host": ["{{base_url}}"], "path": ["reports","scope","PROGRAM"] }
+          }
+        },
+        {
+          "name": "Get Reports By Scope - CITIZEN",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/reports/scope/CITIZEN", "host": ["{{base_url}}"], "path": ["reports","scope","CITIZEN"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "09 - Notification Service",
+      "description": "Routes via API Gateway → notification-service (port 8089). Requires JWT Bearer token.",
+      "item": [
+        {
+          "name": "Create Notification (Manual)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/notifications", "host": ["{{base_url}}"], "path": ["notifications"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"entityId\": 1,\n  \"message\": \"Your welfare application has been approved. Disbursement will be initiated within 3 working days.\",\n  \"category\": \"APPLICATION\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Notification By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/notifications/1", "host": ["{{base_url}}"], "path": ["notifications","1"] }
+          }
+        },
+        {
+          "name": "Get Notifications By User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/notifications/user/1", "host": ["{{base_url}}"], "path": ["notifications","user","1"] }
+          }
+        },
+        {
+          "name": "Get Unread Notifications By User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/notifications/user/1/unread", "host": ["{{base_url}}"], "path": ["notifications","user","1","unread"] }
+          }
+        },
+        {
+          "name": "Mark Notification As Read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{base_url}}/notifications/1/read", "host": ["{{base_url}}"], "path": ["notifications","1","read"] }
+          }
+        }
+      ]
+    }
+
+  ]
+}

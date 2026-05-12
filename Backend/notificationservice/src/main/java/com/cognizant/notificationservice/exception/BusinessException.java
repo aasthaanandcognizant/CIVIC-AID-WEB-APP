@@ -1,0 +1,6 @@
+package com.cognizant.notificationservice.exception;
+public class BusinessException extends RuntimeException {
+    public BusinessException(String m) {
+        super(m);
+    }
+}
